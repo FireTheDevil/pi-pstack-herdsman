@@ -8,6 +8,8 @@ Migration note. Herdsman renamed tools without callable aliases: `close_agent` b
 
 `node scripts/check-host.mjs <pi-root> <herdsman-root>` now asserts the nine documented canonical tools plus `await_owner` are registered in `dist/index.js`, that no retired name is registered, the `resume_agent`/`stop_agent`/`await_owner` request contracts, and the current precedence sentence. It exits 0 against npm-installed Pi 1.8.0 with Herdsman 0.58.4, and with Herdsman 0.56.0 (the new lower bound). Pi 1.8.0 is distributed as a compiled binary, so the checker needs an npm-installed `@earendil-works/pi-coding-agent` package root.
 
+Profile synchronization gains a per-profile opt-out: a frontmatter comment line `# pstack-profile-sync: manual` makes startup skip that profile entirely (no create, merge, rewrite, baseline or report). Herdsman and Pi's frontmatter parser ignore YAML comments, so the marker is not a definition field. `npm test` covers two consecutive starts with eleven marked hand-written profiles (no notification, files unchanged, no sync records) and a marker placed in the body (still held). An isolated `PI_CODING_AGENT_DIR` load with Herdsman 0.58.4 and eleven hand-adapted profiles reported `11 needs review` without the marker and no notification on two consecutive starts with it.
+
 Live delegation, Manager/Lead behaviour inside Herdr and Pi releases between 1.5.0 and 1.7.x were not exercised.
 
 ## Live-host compatibility update for Pi 1.4.0 and Herdsman 0.36.3

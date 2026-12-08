@@ -1603,7 +1603,7 @@
         "disposition": "adapted"
       },
       "destination": "skills/poteto-mode/references/herdsman-runtime.md",
-      "destinationSha256": "fcaf0d9168d5ebafc20138cdc89f627f8d4268ef4c063e39bc7ce684ef599459",
+      "destinationSha256": "859ee028614cc8130947de3fa17205b015c6438a44242313e6c7a2f97fe33b1d",
       "disposition": "adapted"
     },
     {
@@ -3590,11 +3590,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "9483c8ba413611d12cf9d259af8efaeedf263e7b7acc8fdddf107c4079d26e46"
+      "sha256": "f4952feb9ed72e6abf5429d28880471ef7c58ded52f679399a791a55fc848033"
     },
     {
       "path": "VALIDATION.md",
-      "sha256": "b91d6fb213fd53400636112214952b4c566171c3553050e2f0a7228590813dee"
+      "sha256": "03b06135f4c14d9952a5f9a4379b00720e090f2222ad3c8465edd707f53805cf"
     },
     {
       "path": "config/artifact-locations.md",
@@ -3698,7 +3698,7 @@
     },
     {
       "path": "scripts/profile-sync.mjs",
-      "sha256": "b8e4c4100df3dff4e1f7d9c3b66c5fd147beb55928c8ff5096929dd1d3313d13"
+      "sha256": "2d2ae49831a3c813fe068e4570a6f83008cfd963b14458fede351d8b89fb7049"
     },
     {
       "path": "scripts/setup.mjs",

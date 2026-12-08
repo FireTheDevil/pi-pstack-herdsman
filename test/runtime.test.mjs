@@ -70,6 +70,46 @@ test('first session load creates missing profiles and reports unsupported existi
   assert.match(h.notifications.at(-1)[0], /Pstack profiles: 1 needs review\./);
   assert.equal(readFileSync(existing, 'utf8'), 'user-customized');
 });
+test('profiles marked manual in frontmatter stay user-owned without review warnings', async t => {
+  const h = harness(); t.after(h.close);
+  const dir = join(h.cwd, 'agents');
+  mkdirSync(dir, { recursive: true });
+  const manual = role => '---\n# pstack-profile-sync: manual\nname: pstack-' + role + '\ndescription: Local ' + role + '\nmodel: anthropic/opus\ntools: [read, grep]\n---\nHand-written instructions.\n';
+  for (const role of ROLES) writeFileSync(join(dir, 'pstack-' + role + '.md'), manual(role));
+  for (let run = 0; run < 2; run++) {
+    await h.emit('session_start');
+    assert.deepEqual(h.notifications, []);
+    for (const role of ROLES) {
+      assert.equal(readFileSync(join(dir, 'pstack-' + role + '.md'), 'utf8'), manual(role));
+      assert.equal(existsSync(join(h.cwd, 'pstack-profile-sync', 'roles', role)), false);
+    }
+  }
+});
+test('a manual profile does not affect synchronization of the other roles', async t => {
+  const h = harness(); t.after(h.close);
+  const existing = join(h.cwd, 'agents', 'pstack-reviewer.md');
+  mkdirSync(dirname(existing), { recursive: true });
+  const bytes = '---\n# pstack-profile-sync: manual\nname: pstack-reviewer\ndescription: Local reviewer\n---\nHand-written instructions.\n';
+  writeFileSync(existing, bytes);
+  await h.emit('session_start');
+  assert.match(h.notifications.at(-1)[0], /^Pstack profiles: 10 created\.\n\nRestart Pi/);
+  assert.doesNotMatch(h.notifications.at(-1)[0], /needs review|pstack-reviewer/);
+  for (const role of ROLES.filter(role => role !== 'reviewer')) assert.ok(existsSync(join(h.cwd, 'pstack-profile-sync', 'roles', role, 'baseline.json')), role);
+  const count = h.notifications.length;
+  await h.emit('session_start');
+  assert.equal(h.notifications.length, count);
+  assert.equal(readFileSync(existing, 'utf8'), bytes);
+});
+test('manual marker outside frontmatter does not opt a profile out of review', async t => {
+  const h = harness(); t.after(h.close);
+  const existing = join(h.cwd, 'agents', 'pstack-reviewer.md');
+  mkdirSync(dirname(existing), { recursive: true });
+  const bytes = '---\nname: pstack-reviewer\ndescription: Local reviewer\n---\n# pstack-profile-sync: manual\nHand-written instructions.\n';
+  writeFileSync(existing, bytes);
+  await h.emit('session_start');
+  assert.match(h.notifications.at(-1)[0], /Pstack profiles: 10 created, 1 needs review\./);
+  assert.equal(readFileSync(existing, 'utf8'), bytes);
+});
 test('saved off survives session restoration and branch navigation', async t => {
   const h = harness(); t.after(h.close);
   await h.emit('session_start');
