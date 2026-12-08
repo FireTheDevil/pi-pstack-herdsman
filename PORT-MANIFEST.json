@@ -37,7 +37,7 @@
     },
     "backend": {
       "package": "pi-herdsman",
-      "inspectedVersion": "0.29.0",
+      "inspectedVersion": "0.58.4",
       "license": "Apache-2.0"
     },
     "backendHistory": [
@@ -124,7 +124,7 @@
   },
   "backend": {
     "package": "pi-herdsman",
-    "inspectedVersion": "0.29.0",
+    "inspectedVersion": "0.58.4",
     "mode": "nine canonical managed-agent tools"
   },
   "resources": [
@@ -875,7 +875,7 @@
         "disposition": "adapted"
       },
       "destination": "skills/poteto-mode/SKILL.md",
-      "destinationSha256": "20fd4bfef9cc897a63708b5804f5898c3b0b075661a6e262a65ecf8fbde40b7c",
+      "destinationSha256": "3d21bdb87cbaa4194a2b31c65db4ae971a4063d2bb643319884a1ad8067607c4",
       "disposition": "adapted",
       "reviewedAdaptation": {
         "sourceRepository": "https://github.com/cursor/plugins.git",
@@ -1230,7 +1230,7 @@
         "disposition": "adapted"
       },
       "destination": "skills/poteto-mode/playbooks/multi-phase-plan.md",
-      "destinationSha256": "b7ce9e97b36e42e9f07b752091c5534c53996068062bf2493a5a54ed2820cccc",
+      "destinationSha256": "d80c24ea3ff8a30b8aac1747e188fd9ce7f10f19ddba472479df1f232480d0ee",
       "disposition": "adapted",
       "reviewedAdaptation": {
         "sourceRepository": "https://github.com/cursor/plugins.git",
@@ -1336,7 +1336,7 @@
         "disposition": "adapted"
       },
       "destination": "skills/poteto-mode/playbooks/orchestrate.md",
-      "destinationSha256": "654bb5357c7bdbf671111f7e39356640f5f2af6917d5e6479b1373967b7b0bf8",
+      "destinationSha256": "a288effe109ebedcf1af217464be6c625dcc4105da964509767ccf57b59e091d",
       "disposition": "adapted",
       "reviewedAdaptation": {
         "sourceRepository": "https://github.com/cursor/plugins.git",
@@ -1603,7 +1603,7 @@
         "disposition": "adapted"
       },
       "destination": "skills/poteto-mode/references/herdsman-runtime.md",
-      "destinationSha256": "78eb06af322752f85ace40f8fabd1789eaa2b5d23f1b170a4820c9c5148009e2",
+      "destinationSha256": "859ee028614cc8130947de3fa17205b015c6438a44242313e6c7a2f97fe33b1d",
       "disposition": "adapted"
     },
     {
@@ -2730,7 +2730,7 @@
         "disposition": "adapted"
       },
       "destination": "skills/setup-pstack/SKILL.md",
-      "destinationSha256": "8699f051b0fc6e9e725a85f8140917ba56bb181253e8f83ae6b1c44c8683c95d",
+      "destinationSha256": "2a4889c9ec845eea4497e73484d65b56069f4abda43a94081740fd833238d220",
       "disposition": "adapted",
       "reviewedAdaptation": {
         "sourceRepository": "https://github.com/cursor/plugins.git",
@@ -3298,7 +3298,7 @@
         "disposition": "adapted"
       },
       "destination": "skills/why/SKILL.md",
-      "destinationSha256": "6d0c3c3a3aee1a6158027dc0248d2a91d9d6f872ad025d92cdec79f0045d2eac",
+      "destinationSha256": "0ff29021c74613a12bc84189ccee4d5e424f468c63c6163fd060103cf0029097",
       "disposition": "adapted",
       "reviewedAdaptation": {
         "sourceRepository": "https://github.com/cursor/plugins.git",
@@ -3590,11 +3590,11 @@
     },
     {
       "path": "README.md",
-      "sha256": "6afb9f60a975e1b5a400e39eab5c104e2b5088552729f55db81651b84752dfc3"
+      "sha256": "f4952feb9ed72e6abf5429d28880471ef7c58ded52f679399a791a55fc848033"
     },
     {
       "path": "VALIDATION.md",
-      "sha256": "335fae2c3de5a7c4806acf809edc6be051edb00ea20c8d06bd9700daa2512cb9"
+      "sha256": "03b06135f4c14d9952a5f9a4379b00720e090f2222ad3c8465edd707f53805cf"
     },
     {
       "path": "config/artifact-locations.md",
@@ -3670,7 +3670,7 @@
     },
     {
       "path": "extensions/pstack-herdsman/index.ts",
-      "sha256": "bfc474477c8f6f763d5390acf686dcc5fa41f29297f0ced9af38cd0777b1a909"
+      "sha256": "b21ae54c23ab5c95fc29b9aadc29b1dffd53ec5038a716f62e8182a7828504ec"
     },
     {
       "path": "extensions/pstack-herdsman/skill-strip.ts",
@@ -3678,15 +3678,15 @@
     },
     {
       "path": "package.json",
-      "sha256": "160deed565fd96cea5563663cda33fb437a17f4bad65d5d2f16e32d1a45724c4"
+      "sha256": "bac3a133674fbeb5f79c65eb17d3a094485c20028ad68e65bf7898ccc0b5b75c"
     },
     {
       "path": "scripts/backend-contract.mjs",
-      "sha256": "ed6c4cc04434e1a1558fbb9d834d1abc6888a5d9cce0428b5b111b559bb27dc7"
+      "sha256": "d9cd5edd48861354924bbb8db2c90710168bdb92b06effb38748916576b67702"
     },
     {
       "path": "scripts/check-host.mjs",
-      "sha256": "030465d071d95fbdb2d4f2414bc29512acc79fc797e5c65f2bc5a5cbe74b70e0"
+      "sha256": "431d62141d2a5e8e9cad822894c1c76a964f8f23954ebf3997a24655150a9df2"
     },
     {
       "path": "scripts/manifest.mjs",
@@ -3698,7 +3698,7 @@
     },
     {
       "path": "scripts/profile-sync.mjs",
-      "sha256": "b8e4c4100df3dff4e1f7d9c3b66c5fd147beb55928c8ff5096929dd1d3313d13"
+      "sha256": "2d2ae49831a3c813fe068e4570a6f83008cfd963b14458fede351d8b89fb7049"
     },
     {
       "path": "scripts/setup.mjs",
@@ -3710,11 +3710,11 @@
     },
     {
       "path": "scripts/validate-port.mjs",
-      "sha256": "ede95c3dfe937d8f8d16d8c13222adc8c49e27b4ebb5421afc52f24d2f3a1cdf"
+      "sha256": "4c1f1a40e85a14479c1dbbae7f00d83a45e53d7c847852a2751048ad7bbf585a"
     },
     {
       "path": "upstream.lock.json",
-      "sha256": "f968078eb443f825ca7036af1f73d405ecbaed9fe4104e83e092144edf8c553f"
+      "sha256": "aded4dfdbe55e1522a4527807d7f6eb7af4792a58b8696ec0c5a195fd036cece"
     }
   ],
   "metadataHistory": [
@@ -3785,6 +3785,11 @@
     {
       "package": "pi-herdsman",
       "inspectedVersion": "0.25.1",
+      "mode": "nine canonical managed-agent tools"
+    },
+    {
+      "package": "pi-herdsman",
+      "inspectedVersion": "0.29.0",
       "mode": "nine canonical managed-agent tools"
     }
   ],

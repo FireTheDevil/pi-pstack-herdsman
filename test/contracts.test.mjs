@@ -102,10 +102,10 @@ test('documented request uses only real delegation fields; instructions carry li
   assert.match(runtime, /There is no wait\/join\/collection call/);
   assert.match(runtime, /end the current turn and yield/);
   assert.match(runtime, /pass it unchanged through `files`/);
-  assert.match(runtime, /exact returned Pi session/);
+  assert.match(runtime, /use `resume_agent` with `session` \(a directly owned completed result ref.*or the exact saved Pi session path or full UUID\)/);
   assert.match(runtime, /available_tools/);
-  assert.match(runtime, /bundled < trusted project < global/);
-  assert.match(runtime, /same-name global definition overrides/);
+  assert.match(runtime, /bundled < global < trusted project < private repository/);
+  assert.match(runtime, /same-name trusted project definition overlays the global one/);
   assert.match(runtime, /Unknown fields and malformed definitions fail discovery/);
 });
 
@@ -119,6 +119,10 @@ test('backend scan rejects the reviewed stale isolation recipes', () => {
     'Use `agent` action `delegate` for new work.',
     'Follow current available_actions.'
   ]) assert.equal(staleBackend.test(text), true, text);
+  // Herdsman retired these tool names without aliases (stop_agent since 0.41.0, resume_agent since 0.56.0).
+  for (const verb of ['continue', 'close']) assert.equal(staleBackend.test('Call `' + verb + '_agent` with `agent`.'), true, verb);
+  assert.equal(staleBackend.test('Answer the pending `ask_owner` question.'), true);
+  assert.equal(staleBackend.test('Use `resume_agent`, `stop_agent` and `await_owner`.'), false);
   assert.equal(staleBackend.test("Delegates inherit the controller's cwd; use external worktrees and separate lead sessions."), false);
 });
 test('PR opening preserves shared work and assigns review orchestration to the lead', () => {
@@ -175,7 +179,7 @@ test('plan audit prompt gates replacement on evidence, control resolution and te
   assert.match(prompt, /Assess concrete evidence and required attention for direct-owned lanes only/);
   assert.match(prompt, /do not status-poll active agents or treat inactivity as proof of a hang/);
   assert.match(prompt, /use only current available_tools for that live agent/);
-  assert.match(prompt, /Resolve pending controls and mailbox\/result-persistence issues.*before closing or replacing an assignment/);
+  assert.match(prompt, /Resolve pending controls and mailbox\/result-persistence issues.*before stopping or replacing an assignment/);
   assert.match(prompt, /Confirm teardown of the old execution and release of its write ownership before any replacement; never create overlapping writers/);
   assert.match(prompt, /If evidence, control resolution or teardown is uncertain, report the blocker and do not replace the lane/);
   assert.doesNotMatch(prompt, /Probe every active lane|Stand down a stuck lane|dispatch its replacement now/);

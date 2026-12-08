@@ -34,7 +34,7 @@
   },
   "backend": {
     "package": "pi-herdsman",
-    "inspectedVersion": "0.29.0",
+    "inspectedVersion": "0.58.4",
     "license": "Apache-2.0"
   },
   "backendHistory": [

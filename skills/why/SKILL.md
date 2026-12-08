@@ -50,7 +50,7 @@ Launch separate `delegate_agent` assignments only for categories whose evidence 
 
 Herdsman task assignment for each source:
 - Herdsman definition: `pstack-investigator` for local source-control evidence; `pstack-researcher` for web or MCP evidence. Confirm target tool availability before launch.
-- Use model/thinking from the effective discovered definition. Global definitions override project definitions; there are no per-request model fields.
+- Use model/thinking from the effective discovered definition. Trusted project definitions override same-name global definitions; there are no per-request model fields.
 - Required capabilities must exist in the effective definition. Shipped investigator/researcher/advisor tools are local read-only. For shell or live MCP access, obtain explicit authorization to customize a definition with verified installed tools/extensions first, or report that evidence source blocked. There is no run allowlist request field.
 
 Fill `references/investigator-prompt.md` for each investigator. Include the selected category playbook from `references/sources/<source>.md` using `references/source-playbook.md` as the index, the code anchor, and the user's question. If the target code is defensive, also include `references/sources/incident-postmortem.md` for queries within that investigator's own source.
@@ -85,7 +85,7 @@ If your scope assessment suggests a single-commit trivial target where the PR de
 Spawn one synthesizer background child:
 
 - Herdsman definition: `pstack-advisor`
-- Use model/thinking from the effective discovered definition. Global definitions override project definitions; there are no per-request model fields.
+- Use model/thinking from the effective discovered definition. Trusted project definitions override same-name global definitions; there are no per-request model fields.
 - Required capabilities must exist in the effective definition. Shipped investigator/researcher/advisor tools are local read-only. For shell or live MCP access, obtain explicit authorization to customize a definition with verified installed tools/extensions first, or report that evidence source blocked. There is no run allowlist request field.
 
 Configured MCP adapters and permissions must be available in the child. Evidence files do not add capabilities. Results arrive asynchronously; end the turn and yield when only dependencies remain.

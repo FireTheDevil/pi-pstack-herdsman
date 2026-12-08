@@ -74,6 +74,6 @@ assert.match(readFileSync(join(root, 'skills/poteto-mode/SKILL.md'), 'utf8'), /R
 assert.match(readFileSync(join(root, 'skills/typescript-best-practices/SKILL.md'), 'utf8'), /writing|modifying/i);
 const runtime = readFileSync(join(root, 'skills/poteto-mode/references/herdsman-runtime.md'), 'utf8');
 assert.match(runtime, /There is no wait\/join\/collection call/);
-assert.match(runtime, /exact returned Pi session/);
+assert.match(runtime, /`resume_agent` with `session`.*exact saved Pi session path or full UUID/);
 assert.match(runtime, /available_tools/);
 console.log(JSON.stringify({ skills: skills.length, playbooks: 23, resources: resources.length, validation: 'metadata, links, backend, complete hashes, standalone imports' }));

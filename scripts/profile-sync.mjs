@@ -191,6 +191,12 @@ export function catalog(root) {
   }
   return { ...data, templates, identity: { revision: data.revision, hash: digest(JSON.stringify([data.revision, data.predecessors, data.templates])) } };
 }
+// A frontmatter comment line `# pstack-profile-sync: manual` marks a profile as user-owned: sync never reads it into a
+// baseline, merges, rewrites or reports it. YAML comments are ignored by Herdsman, so the marker is not a definition field.
+export function manualProfile(bytes) {
+  const header = typeof bytes === 'string' ? bytes.match(/^---\n([\s\S]*?)\n---(?:\n|$)/) : null;
+  return !!header && /^#[ \t]*pstack-profile-sync:[ \t]*manual[ \t]*$/m.test(header[1]);
+}
 function baseline(bytes, role) {
   const state = JSON.parse(bytes);
   if (state.schema !== 1 || state.role !== role || typeof state.template !== 'string' || digest(state.template) !== state.templateHash || typeof state.lastInstalled !== 'string' || digest(state.lastInstalled) !== state.lastInstalledHash || typeof state.package?.revision !== 'string' || !/^[a-f0-9]{64}$/.test(state.package.hash)) throw new Hold('Invalid baseline; inspect retained transaction backups');
@@ -437,6 +443,7 @@ export function synchronizeGlobalProfiles({ packageRoot, agentDir = globalAgentD
       const onPublished = publication => { publications.push(publication); report.restartRequired = true; };
       let result;
       try {
+        if (manualProfile(snapshot(path)?.bytes)) { profiles.push({ kind: 'manual', role, path, publications: [] }); continue; }
         safeDirectory(roleDir, true);
         const statePath = join(roleDir, 'baseline.json');
         const recovered = recover(role, roleDir, path, statePath, onPublished);

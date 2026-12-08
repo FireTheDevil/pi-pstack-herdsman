@@ -12,12 +12,12 @@ The [upstream differences audit](docs/upstream-differences/README.md) records im
 
 ## Install
 
-Requires Node >=24, Pi >=1.1.0 <1.5.0, and pi-herdsman >=0.25.1 <0.37.0 with its Herdr prerequisites. Follow the [Herdsman setup guide](https://github.com/boadij/pi-herdsman/blob/main/docs/getting-started.md) to install Herdr and its Pi integration. These are declared compatibility ranges, not certification of every release. Prereleases are excluded. This package does not install or configure its host dependencies.
+Requires Node >=24, Pi >=1.1.0 <1.9.0, and pi-herdsman >=0.56.0 <0.59.0 with its Herdr prerequisites. Follow the [Herdsman setup guide](https://github.com/boadij/pi-herdsman/blob/main/docs/getting-started.md) to install Herdr and its Pi integration. These are declared compatibility ranges, not certification of every release. Prereleases are excluded. This package does not install or configure its host dependencies.
 
 If you already manage Pi and Herdr yourself, install the extensions:
 
 ```sh
-pi install npm:pi-herdsman@0.29.0
+pi install npm:pi-herdsman@0.58.4
 pi install git:github.com/FireTheDevil/pi-pstack-herdsman
 ```
 
@@ -108,7 +108,7 @@ No global Pi package installation is needed. Loading the extension (including fr
 
 - `/poteto-mode [task]` enables the sticky controller hint and opens the workflow. Default is off. `/poteto-mode off` disables it. Explicit decisions restore from the active session branch. When enabled in a lead TUI session, the indicator reads `• poteto mode •` with purple words and muted dots; it is hidden when off.
 - `/pstack-status` takes no arguments and reports Poteto Mode and bundled skill visibility without changing session state. Bundled skills stay hidden by frontmatter and remain directly callable with `/skill:<name>`. The old `/pstack` catalog toggle is removed; historical catalog-filter decisions are ignored.
-- `/setup-pstack [role]` remains an optional, project-only template preview/copy command. It checks model availability and requires confirmation; cancellation and headless *command execution* write nothing. A same-name global profile installed on session start takes precedence, so edit that global profile if you need to customize the effective role.
+- `/setup-pstack [role]` remains an optional, project-only template preview/copy command. It checks model availability and requires confirmation; cancellation and headless *command execution* write nothing. In a trusted project the copy overrides the same-name global profile installed on session start; edit the global profile to customize the role everywhere.
 - `/skill:poteto-help <question>` explains setup, skill selection, or prompt wording without executing the workflow. `/skill:ketchup` gives a read-only catch-up with evidence-backed visuals and every pending human decision, each with enough evidence and risk to decide from the reply alone.
 - `/skill:ketchup-video` gives the same catch-up window and human calls, with a short subtitled slide video when authorized tools are available. The [video skill](skills/ketchup-video/SKILL.md) requires approved output outside the repository and separate approval for installs or external effects. It supplies no renderer and does not assume model video generation or inline Pi playback; unsupported or unverified playback uses an absolute `file://` output link for an external player. Rendering or inspection failure gives only the text calls with a one-line explanation.
 - `/skill:create-formal-verification-skill` generates one project-local formal-property verification skill for code where harm is high and tests reach poorly. The [formal skill](skills/create-formal-verification-skill/SKILL.md) requires authorized tools and isolated scratch checks. Unrun output remains a draft. This is separate from app-driving verification and feature-map maintenance.
@@ -116,9 +116,11 @@ No global Pi package installation is needed. Loading the extension (including fr
 - `/skill:statechart` checks a TLA+ model and projects it into reader-visible Mermaid states and numbered bug paths. The [Statechart skill](skills/statechart/SKILL.md) requires trusted executable views, copied inputs in authorized isolated scratch, and a dedicated new or empty output folder. Checking requires separately installed Java and TLC; optional Pele rendering needs separate approval. See [Statechart dependencies](#statechart-dependencies). No tools install automatically through skill invocation.
 - `/skill:in-your-own-words` restates your goals and problem without starting work. `/skill:sharpen` shows concise four-part framing, then a separate deeper rewritten prompt with expert sources, methods, and an outside check. It does not do the task or relax your requirements and safety boundaries.
 
-Restart Pi and inspect the effective Herdsman roster after a reported profile change. Global definitions override trusted project `.pi/agents/` definitions with the same name. Package `definitions/` are templates, not directly discovered. Synchronization does not grant project trust, edit settings, or mutate running agents. If a pinned model is unavailable, edit the corresponding global profile manually before delegation.
+Restart Pi and inspect the effective Herdsman roster after a reported profile change. Trusted project `.pi/agents/` definitions override global definitions with the same name (Herdsman precedence: bundled < global < trusted project < private repository). Package `definitions/` are templates, not directly discovered. Synchronization does not grant project trust, edit settings, or mutate running agents. If a pinned model is unavailable, edit the corresponding global profile manually before delegation.
 
 ## Automatic profile synchronization
+
+To keep a hand-maintained profile out of synchronization, add the YAML comment line `# pstack-profile-sync: manual` inside its frontmatter (between the `---` lines). Startup then skips that profile entirely: it is not created, merged, rewritten, baselined or reported, so it never shows as needing review. Herdsman ignores YAML comments, so the marker is not a definition field. A marker in the body has no effect. Pending sync records for a marked profile are left untouched, not applied. Remove the line to return the profile to automatic synchronization; a profile that was synchronized before being marked may then report that it needs review.
 
 Startup creates missing profiles and saves exact package and installed baselines. Description and the whole prompt instruction core use conservative three-way comparison. Body comparison excludes leading and trailing whitespace; replacements retain that installed whitespace exactly. A customized field or prompt remains intact when only the user changed it. If the user and package change the same unit differently, synchronization holds the whole profile and does not advance its baseline. Model, thinking, tools, extensions, permissions, context, delegation configuration, formatting, and deliberate field omissions remain user-owned. Package capability-configuration changes require explicit review even when they reduce capabilities. Prompt changes are instruction updates, not sandbox guarantees.
 

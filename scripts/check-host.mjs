@@ -26,17 +26,22 @@ const [version, piVersion] = versions;
 const schema = readFileSync(join(host, 'docs/reference/agent-definition-schema.md'), 'utf8');
 assert.match(schema, /active_agent name=/);
 assert.match(readFileSync(join(host, 'dist/index.js'), 'utf8'), /args\.push\("--append-system-prompt", `<active_agent name="\$\{agent\.name\}"\/>`\)/, 'Herdsman must still append the <active_agent> marker the extension uses for leaf detection');
-assert.match(schema, /bundled < project < global/);
+assert.match(schema, /`bundled < global < trusted project < private repository`/, 'Definition precedence the runtime reference documents');
 assert.match(schema, /Unknown frontmatter fields fail validation/);
 assert.match(schema, /exclusion wins over an allowlist/);
 const api = readFileSync(join(host, 'docs/reference/agent.md'), 'utf8');
-for (const name of ['list_agents', 'delegate_agent', 'continue_agent', 'steer_agent', 'interrupt_agent', 'reply_agent', 'close_agent', 'inspect_agent', 'read_agent_transcript']) {
-  assert.ok(api.includes('## `' + name + '`'), 'Documented canonical tool: ' + name);
-}
+const canonical = ['list_agents', 'delegate_agent', 'resume_agent', 'steer_agent', 'interrupt_agent', 'reply_agent', 'stop_agent', 'inspect_agent', 'read_agent_transcript'];
+for (const name of canonical) assert.ok(api.includes('## `' + name + '`'), 'Documented canonical tool: ' + name);
+const registered = new Set([...readFileSync(join(host, 'dist/index.js'), 'utf8').matchAll(/\bname: "([a-z_]+)"/g)].map(match => match[1]));
+for (const name of [...canonical, 'await_owner']) assert.ok(registered.has(name), 'Registered Herdsman tool: ' + name);
+// Tool names Herdsman retired without aliases; see the 0.58.4 section of VALIDATION.md.
+for (const name of registered) assert.doesNotMatch(name, /^(?:(?:continue|close)_agent|ask_owner)$/, 'Retired Herdsman tool still registered: ' + name);
+assert.match(api, /Call `resume_agent` with `session`, `task`, and optional `files`/);
+assert.match(api, /Call `stop_agent` with `agent`/);
+assert.match(api, /pending `await_owner` question/);
 assert.match(api, /Continuation always creates a new agent generation/);
 assert.match(api, /terminal result is delivered once and the agent is cleaned up/);
 assert.match(api, /No selectors or other fields are accepted/);
-assert.match(api, /`session`, `task`, and optional `files`/);
 assert.match(api, /available_tools/);
 assert.match(api, /Each tool accepts only its operation's fields/);
 const piLoader = join(piRoot, 'dist/core/extensions/loader.js');
