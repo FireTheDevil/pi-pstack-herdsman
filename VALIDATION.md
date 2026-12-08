@@ -1,5 +1,15 @@
 # Validation boundaries
 
+## Live-host compatibility update for Pi 1.8.0 and Herdsman 0.58.4
+
+This scoped update starts from `1450ba34fe0ff354ffcbd12bb0072f3cd72908e0`. `package.json` now declares Pi `>=1.1.0 <1.9.0` and pi-herdsman `>=0.56.0 <0.59.0`. The Herdsman lower bound rises because active instructions now use tool names that older releases lack. Prereleases remain excluded; the ranges declare compatibility, not verification of every included release.
+
+Migration note. Herdsman renamed tools without callable aliases: `close_agent` became `stop_agent` in 0.41.0, `continue_agent` became `resume_agent` in 0.56.0, and the owner-question tool is `await_owner` (formerly `ask_owner`). Active instructions, the stale-backend scan and the host checker use the current names. `resume_agent` also accepts a directly owned completed result ref as `session`, and from 0.58.0 resolves omitted model/thinking from the immediate controller rather than the saved session; the runtime reference states both behaviours. Herdsman definition precedence is now `bundled < global < trusted project < private repository`, so a trusted project copy overrides a same-name global profile; README, Setup pstack, Why, the runtime reference and the headless setup notice were corrected. Historical alignment records under `docs/` keep the names they recorded.
+
+`node scripts/check-host.mjs <pi-root> <herdsman-root>` now asserts the nine documented canonical tools plus `await_owner` are registered in `dist/index.js`, that no retired name is registered, the `resume_agent`/`stop_agent`/`await_owner` request contracts, and the current precedence sentence. It exits 0 against npm-installed Pi 1.8.0 with Herdsman 0.58.4, and with Herdsman 0.56.0 (the new lower bound). Pi 1.8.0 is distributed as a compiled binary, so the checker needs an npm-installed `@earendil-works/pi-coding-agent` package root.
+
+Live delegation, Manager/Lead behaviour inside Herdr and Pi releases between 1.5.0 and 1.7.x were not exercised.
+
 ## Live-host compatibility update for Pi 1.4.0 and Herdsman 0.36.3
 
 This scoped update starts from clean repository commit `0a039688c7c3d38cc62897ea320265dfea9ee90f`. `package.json` remains the source of truth for declared compatibility. Pi now accepts `>=1.1.0 <1.5.0`, and pi-herdsman now accepts `>=0.25.1 <0.37.0`. Lower bounds and the existing range format are unchanged. Prereleases remain excluded. These ranges declare compatibility, not verification of every included release.

@@ -120,7 +120,7 @@ export default function pstackHerdsman(pi: ExtensionAPI, host: { parseFrontmatte
     description: 'Preview and create a project pstack agent definition. Existing definitions are never overwritten.',
     handler: async (args, ctx) => {
       if (leaf(ctx)) { ctx.ui.notify('Setup belongs in the lead session.', 'error'); return; }
-      if (!ctx.hasUI) { ctx.ui.notify('No writes in headless mode. Review definitions/ and manually copy selected templates into trusted project .pi/agents; model/thinking otherwise inherit. Global definitions override project definitions. Restart/reload and inspect agent list.', 'info'); return; }
+      if (!ctx.hasUI) { ctx.ui.notify('No writes in headless mode. Review definitions/ and manually copy selected templates into trusted project .pi/agents; model/thinking otherwise inherit. Trusted project definitions override same-name global definitions. Restart/reload and inspect agent list.', 'info'); return; }
       try {
         const tokens = args.trim().split(/\s+/).filter(Boolean);
         if (tokens.length > 1 || tokens[0]?.startsWith('--')) throw new Error('Usage: /setup-pstack [role] (project only)');
